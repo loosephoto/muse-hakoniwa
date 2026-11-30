@@ -155,7 +155,7 @@
 
 ### スペースの表示と状態ファイル
 
-- スペースには部屋の絵（横長3:2で全体表示）、時計、設定位置の天気、その下に「ログ」（時刻・行動・気分・日記）を表示する。ログの表示は直近10件まで（全履歴は別ファイルに残す）。
+- スペースには部屋の絵（横長3:2で全体表示）、時計、設定位置の天気、その下に「ログ」（時刻・行動・気分・日記）を表示する。ログの表示は直近10件まで（全履歴は別ファイルに残す）。表示件数（10件）を過ぎた分については、記録とともに生成画像の実物も削除すること（別ファイルに残すのはテキストの履歴のみで、画像の実物は残さない）。
 - 状態ファイル（JSON）の項目：last_slot、last_activity、last_mood、last_image、disaster{mode, kind, sleeping, lastQuakeEid, lastQuakeCheckedAt}、activity_rotation{band, used}、recent_activities（直近5件）、outing{date, planned[{slot, type（shopping／leisure／garden／housework／community）}], done, lastItem, lastShop, lastPlace, lastType（shopping／leisure／garden／housework／community／indoor）, lastItemUsed}、topic_check{date, done}、visitor{weekKey, date, slot, roleId, occupant, done, lastGift, lastGiftUsed, lastOccupants}。 meals{date, lunch{slot, menu, done, eaten}, dinner{slot, menu, done, eaten}, lastMenus}も持つ。お料理動画に関する項目は本体の状態ファイルには持たない（後述の任意拡張が、必要なら自前の状態で管理する）。
 - 画像の受け渡しは「ファイル名だけ」を渡す方式にする（base64やURLは保存に失敗しやすい）。保存確認が取れるまで成功として記録しない。
 
@@ -164,6 +164,7 @@
 - 調理の様子を5〜10秒の動画にして別スペースに貼る「お料理動画」の仕組みは、このプロンプトには含まれない、別途配布の任意拡張です。本体（このプロンプトのお部屋）は、その拡張が無くても単体で完結するよう作ってください。
 - 拡張を導入していない場合：主食の調理の回は、お部屋への調理画像の保存確認をもって完了とします。動画の生成・送信は試みず、動画が無いことを失敗や異常として報告しません。状態ファイルやログにも動画の項目は作りません。
 - 拡張を導入済みの場合だけ、その拡張側の配布プロンプトの指示に従って動画を作り、別スペースへ届けてください。その場合も、動画の成否はお部屋の更新の成否に影響させません（拡張側の扱いは拡張側のプロンプトに従う）。
+- お料理動画の側でも、日記（お部屋）と同じ扱いにすること：拡張側のログの表示件数を過ぎた分については、記録とともに動画と表紙画像の実物も削除する（テキストの履歴を別に残す場合も、動画・画像の実物は残さない）。拡張側の配布プロンプトにも同じ旨を明記すること。
 
 ---
 
