@@ -156,6 +156,7 @@
 ### スペースの表示と状態ファイル
 
 - スペースには部屋の絵（横長3:2で全体表示）、時計、設定位置の天気、その下に「ログ」（時刻・行動・気分・日記）を表示する。ログの表示は直近10件まで（全履歴は別ファイルに残す）。表示件数（10件）を過ぎた分については、記録とともに生成画像の実物も削除すること（別ファイルに残すのはテキストの履歴のみで、画像の実物は残さない）。記録だけを消して実物を残す実装にしないこと：スペース自身の保存領域に実物を置く方式では、表示件数を過ぎた記録を消すのと同時に、その記録が指す保存領域の実物も削除すること。
+- ログの各記録には、その回に生成した画像を後から見返せるよう「画像を表示」リンクを付けること（最新の一枚だけを部屋の絵として見せる仕様にしない。過去の記録も、それぞれの画像を開けるようにする）。リンクの表示位置は、お料理動画の拡張スペースで「動画を見る」リンクを置く位置に合わせる：記録の内容欄で、行動テキストの直下（日記文の下ではない）に置き、開いた画像はその行と日記文の間に表示する。リンクは開閉式にし、開いた状態では「画像を閉じる」で閉じられるようにする。画像が保存されていない記録にはリンクを出さず、画像の読み込みに失敗した場合はそのリンクを自動で隠し、壊れた表示にしないこと。
 - 状態ファイル（JSON）の項目：last_slot、last_activity、last_mood、last_image、disaster{mode, kind, sleeping, lastQuakeEid, lastQuakeCheckedAt}、activity_rotation{band, used}、recent_activities（直近5件）、outing{date, planned[{slot, type（shopping／leisure／garden／housework／community）}], done, lastItem, lastShop, lastPlace, lastType（shopping／leisure／garden／housework／community／indoor）, lastItemUsed}、topic_check{date, done}、visitor{weekKey, date, slot, roleId, occupant, done, lastGift, lastGiftUsed, lastOccupants}。 meals{date, lunch{slot, menu, done, eaten}, dinner{slot, menu, done, eaten}, lastMenus}も持つ。お料理動画に関する項目は本体の状態ファイルには持たない（後述の任意拡張が、必要なら自前の状態で管理する）。
 - 画像の受け渡しは「ファイル名だけ」を渡す方式にする（base64やURLは保存に失敗しやすい）。保存確認が取れるまで成功として記録しない。
 
